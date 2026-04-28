@@ -7,35 +7,40 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
-        .admin-header { background: #333; color: white; padding: 20px; text-align: center; }
-        .admin-header a { color: #e56b8e; text-decoration: none; font-weight: bold; display: inline-block; padding: 10px; }
-        .admin-header a:hover { text-decoration: underline; }
-        .form-container { background: white; padding: 20px; border-radius: 12px; margin-bottom: 30px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: left; }
-        .form-container input { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 6px; font-family: 'Poppins', sans-serif;}
-        .btn-salvar { background: #198754; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; width: 100%; font-family: 'Poppins', sans-serif;}
+        .admin-header { background: #8c3a26; color: white; padding: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .admin-header h1 { margin: 0; font-size: 20px; font-family: serif; }
+        .admin-nav a { color: #fdfbf9; text-decoration: none; font-weight: bold; padding: 8px 15px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.3); margin-left: 10px; font-size: 13px; transition: 0.2s; }
+        .admin-nav a:hover { background: rgba(255,255,255,0.1); }
+        .admin-nav a.sair-btn { background: #dc3545; border-color: #dc3545; }
+        .form-container { background: white; padding: 25px; border-radius: 12px; margin-bottom: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); text-align: left; margin-top: 30px;}
+        .form-container input { width: 100%; padding: 12px; margin-bottom: 12px; border: 1px solid #e5dfd8; border-radius: 6px; font-family: 'Poppins', sans-serif; box-sizing: border-box; }
+        .btn-salvar { background: #198754; color: white; border: none; padding: 12px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; width: 100%; font-family: 'Poppins', sans-serif;}
         .btn-deletar { background: #dc3545; color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-family: 'Poppins', sans-serif;}
     </style>
 </head>
 <body>
     <div class="admin-header">
         <h1>Painel de Gestão</h1>
-        <a href="/">← Voltar para a Loja</a>
+        <div class="admin-nav">
+            <a href="/">Ver Vitrine</a>
+            <a href="/logout" class="sair-btn">Sair (Trancar)</a>
+        </div>
     </div>
 
     <main class="container">
         <div class="form-container">
-            <h3>Cadastrar Nova Peça de Crochê</h3>
+            <h3 style="margin-top: 0; color: #8c3a26;">Cadastrar Nova Peça</h3>
             <br>
             <form id="form-add">
                 <input type="text" id="nome" placeholder="Nome do Produto (Ex: Tapete Oval)" required>
                 <input type="number" step="0.01" id="preco" placeholder="Preço (Ex: 85.50)" required>
                 <input type="text" id="categoria" placeholder="Categoria (Ex: Decoração)" required>
                 <input type="text" id="imagem" placeholder="URL da Imagem da Peça" required>
-                <button type="submit" class="btn-salvar">Salvar Produto</button>
+                <button type="submit" class="btn-salvar">Salvar Produto no Catálogo</button>
             </form>
         </div>
 
-        <h3>Produtos Cadastrados</h3>
+        <h3 style="color: #222;">Produtos Cadastrados</h3>
         <div id="lista-admin" class="grid-produtos">
             </div>
     </main>

@@ -1,7 +1,12 @@
-from flask import Flask, render_template, jsonify, request
+from flask import Flask, render_template, jsonify, request, session, redirect, url_for
 import sqlite3
 
 app = Flask(__name__)
+# Chave secreta obrigatória para usar o sistema de login (sessões)
+app.secret_key = 'chave_super_secreta_e_segura' 
+
+# A senha que você usará para entrar no painel
+SENHA_ADMIN = 'admin123'
 
 # Função para conectar ao banco de dados
 def conectar_db():
@@ -30,20 +35,43 @@ def init_db():
             conn.executemany('INSERT INTO produtos (nome, preco, categoria, imagem) VALUES (?, ?, ?, ?)', produtos)
             conn.commit()
 
-# --- ROTAS DAS TELAS (FRONT-END) ---
+# --- ROTAS DE TELAS ---
 
 @app.route('/')
 def index():
+    # Vitrine pública (sempre liberada)
     return render_template('index.html')
+
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    # Tela de bloqueio com senha
+    if request.method == 'POST':
+        senha_digitada = request.form.get('senha')
+        if senha_digitada == SENHA_ADMIN:
+            session['logado'] = True
+            return redirect(url_for('admin'))
+        else:
+            return render_template('login.html', erro="Senha incorreta. Tente novamente.")
+    return render_template('login.html')
+
+@app.route('/logout')
+def logout():
+    # Sai do sistema e tranca a porta
+    session.pop('logado', None)
+    return redirect(url_for('index'))
 
 @app.route('/admin')
 def admin():
+    # Tela restrita (verifica se tem a chave/sessão)
+    if 'logado' not in session:
+        return redirect(url_for('login'))
     return render_template('admin.html')
 
-# --- ROTAS DA API (COMUNICAÇÃO COM O BANCO) ---
+# --- ROTAS DA API ---
 
 @app.route('/api/produtos', methods=['GET'])
 def listar_produtos():
+    # Leitura é pública (para a vitrine funcionar)
     conn = conectar_db()
     produtos = conn.execute('SELECT * FROM produtos').fetchall()
     conn.close()
@@ -51,6 +79,10 @@ def listar_produtos():
 
 @app.route('/api/produtos', methods=['POST'])
 def adicionar_produto():
+    # Adicionar produto é restrito!
+    if 'logado' not in session:
+        return jsonify({"erro": "Acesso negado"}), 403
+        
     dados = request.json
     with conectar_db() as conn:
         conn.execute('INSERT INTO produtos (nome, preco, categoria, imagem) VALUES (?, ?, ?, ?)',
@@ -60,6 +92,10 @@ def adicionar_produto():
 
 @app.route('/api/produtos/<int:id>', methods=['DELETE'])
 def deletar_produto(id):
+    # Deletar produto é restrito!
+    if 'logado' not in session:
+        return jsonify({"erro": "Acesso negado"}), 403
+        
     with conectar_db() as conn:
         conn.execute('DELETE FROM produtos WHERE id = ?', (id,))
         conn.commit()

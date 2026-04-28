@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acesso Restrito - Gestão</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        .login-wrapper { display: flex; justify-content: center; align-items: center; min-height: 100vh; background-color: #fdfbf9; }
+        .login-box { background: white; padding: 40px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); text-align: center; max-width: 400px; width: 100%; }
+        .login-box h2 { color: #8c3a26; margin-top: 0; font-family: serif; font-size: 28px; }
+        .login-box p { color: #777; font-size: 14px; margin-bottom: 25px; }
+        .login-form input { width: 100%; padding: 12px 15px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 8px; font-family: 'Poppins', sans-serif; box-sizing: border-box; }
+        .login-form button { width: 100%; background: #bd7346; color: white; border: none; padding: 12px; border-radius: 8px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+        .login-form button:hover { background: #8c3a26; }
+        .erro-msg { color: #dc3545; font-size: 13px; margin-bottom: 15px; font-weight: bold; }
+        .voltar-link { display: block; margin-top: 20px; color: #888; text-decoration: none; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <div class="login-wrapper">
+        <div class="login-box">
+            <h2>Área do Lojista</h2>
+            <p>Por favor, insira a senha para acessar a gestão do catálogo.</p>
+            
+            {% if erro %}
+                <div class="erro-msg">{{ erro }}</div>
+            {% endif %}
+
+            <form class="login-form" method="POST" action="/login">
+                <input type="password" name="senha" placeholder="Sua senha de acesso" required>
+                <button type="submit">Entrar no Painel</button>
+            </form>
+
+            <a href="/" class="voltar-link">← Voltar para a loja pública</a>
+        </div>
+    </div>
+</body>
+</html>
