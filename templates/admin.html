@@ -3,29 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Painel Admin - Loja de Crochê</title>
+    <title>Painel Admin - Feito com Amor Crochê</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
         .admin-header { background: #333; color: white; padding: 20px; text-align: center; }
-        .admin-header a { 
-            color: #d63384; 
-            text-decoration: none; 
-            font-weight: bold;
-            display: inline-block;
-            padding: 10px;
-        }
+        .admin-header a { color: #e56b8e; text-decoration: none; font-weight: bold; display: inline-block; padding: 10px; }
         .admin-header a:hover { text-decoration: underline; }
-        .form-container { background: white; padding: 20px; border-radius: 12px; margin-bottom: 30px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-        .form-container input { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 6px; }
-        .btn-salvar { background: #198754; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; width: 100%; }
-        .btn-deletar { background: #dc3545; color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; }
+        .form-container { background: white; padding: 20px; border-radius: 12px; margin-bottom: 30px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: left; }
+        .form-container input { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 6px; font-family: 'Poppins', sans-serif;}
+        .btn-salvar { background: #198754; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; width: 100%; font-family: 'Poppins', sans-serif;}
+        .btn-deletar { background: #dc3545; color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-family: 'Poppins', sans-serif;}
     </style>
 </head>
 <body>
     <div class="admin-header">
         <h1>Painel de Gestão</h1>
-        <a href="http://127.0.0.1:5000/">← Voltar para o Catálogo de Peças</a>
+        <a href="http://127.0.0.1:5000/">← Voltar para a Loja</a>
     </div>
 
     <main class="container">

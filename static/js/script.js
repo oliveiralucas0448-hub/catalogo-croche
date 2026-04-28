@@ -3,7 +3,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const inputBusca = document.getElementById('inputBusca');
     let todosOsProdutos = [];
 
-    // Busca os produtos da API do Python
     fetch('/api/produtos')
         .then(response => response.json())
         .then(data => {
@@ -15,9 +14,8 @@ document.addEventListener('DOMContentLoaded', () => {
             container.innerHTML = '<p>Erro ao carregar o catálogo. Verifique o servidor.</p>';
         });
 
-    // Função para montar o HTML dos produtos na tela
     function renderizarProdutos(lista) {
-        container.innerHTML = ''; // Limpa o container
+        container.innerHTML = ''; 
         
         if (lista.length === 0) {
             container.innerHTML = '<p>Nenhuma peça encontrada.</p>';
@@ -25,14 +23,24 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         lista.forEach(prod => {
+            let descricaoCurta = '';
+            if (prod.nome.toLowerCase().includes('tapete')) {
+                descricaoCurta = 'Ideal para decorar qualquer ambiente com carinho.';
+            } else if (prod.nome.toLowerCase().includes('bolsa')) {
+                descricaoCurta = 'Estilo e praticidade para acompanhar você em qualquer ocasião.';
+            } else {
+                descricaoCurta = 'Peça única, feita à mão com muito carinho.';
+            }
+
             const card = `
                 <div class="card-produto">
                     <div class="img-container">
-                        <img src="${prod.imagem}" alt="${prod.nome}" onerror="this.src='https://via.placeholder.com/150?text=Crochê'">
+                        <img src="${prod.imagem}" alt="${prod.nome}" onerror="this.src='https://via.placeholder.com/280x200?text=Crochê'">
+                        <span class="categoria-tag">${prod.categoria}</span>
                     </div>
                     <div class="info">
-                        <span class="categoria-tag">${prod.categoria}</span>
                         <h3>${prod.nome}</h3>
+                        <p class="desc">${descricaoCurta}</p>
                         <div class="footer-card">
                             <p class="preco">R$ ${prod.preco.toFixed(2)}</p>
                             <button class="btn-pedir" onclick="fazerPedido('${prod.nome}')">Pedir</button>
@@ -44,7 +52,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Filtro de busca em tempo real
     inputBusca.addEventListener('input', (e) => {
         const termo = e.target.value.toLowerCase();
         const filtrados = todosOsProdutos.filter(p => 
@@ -55,7 +62,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-// Função simples de pedido (pode ser integrada ao WhatsApp depois)
 function fazerPedido(nomeProduto) {
     alert(`Olá! Você selecionou: ${nomeProduto}. Em breve adicionaremos a integração direta com WhatsApp!`);
 }

@@ -23,9 +23,9 @@ def init_db():
         ''')
         if not conn.execute('SELECT * FROM produtos').fetchone():
             produtos = [
-                ('Bolsa de Crochê Elegance', 120.00, 'Bolsas', 'https://via.placeholder.com/150'),
-                ('Amigurumi Polvo', 45.00, 'Brinquedos', 'https://via.placeholder.com/150'),
-                ('Sousplat Algodão (Par)', 60.00, 'Decoração', 'https://via.placeholder.com/150')
+                ('Tapete Oval', 89.90, 'Decoração', 'https://via.placeholder.com/300x200?text=Tapete'),
+                ('Ursinho Amigurumi', 89.90, 'Brinquedos', 'https://via.placeholder.com/300x200?text=Ursinho'),
+                ('Cesto Organizador', 79.90, 'Utilidades', 'https://via.placeholder.com/300x200?text=Cesto')
             ]
             conn.executemany('INSERT INTO produtos (nome, preco, categoria, imagem) VALUES (?, ?, ?, ?)', produtos)
             conn.commit()
@@ -34,19 +34,16 @@ def init_db():
 
 @app.route('/')
 def index():
-    # Tela da loja para o cliente
     return render_template('index.html')
 
 @app.route('/admin')
 def admin():
-    # Tela do painel de administração
     return render_template('admin.html')
 
 # --- ROTAS DA API (COMUNICAÇÃO COM O BANCO) ---
 
 @app.route('/api/produtos', methods=['GET'])
 def listar_produtos():
-    # Retorna todos os produtos (Usado na loja e no admin)
     conn = conectar_db()
     produtos = conn.execute('SELECT * FROM produtos').fetchall()
     conn.close()
@@ -54,7 +51,6 @@ def listar_produtos():
 
 @app.route('/api/produtos', methods=['POST'])
 def adicionar_produto():
-    # Recebe os dados do painel admin e salva no banco
     dados = request.json
     with conectar_db() as conn:
         conn.execute('INSERT INTO produtos (nome, preco, categoria, imagem) VALUES (?, ?, ?, ?)',
@@ -64,7 +60,6 @@ def adicionar_produto():
 
 @app.route('/api/produtos/<int:id>', methods=['DELETE'])
 def deletar_produto(id):
-    # Deleta um produto do banco pelo ID
     with conectar_db() as conn:
         conn.execute('DELETE FROM produtos WHERE id = ?', (id,))
         conn.commit()
