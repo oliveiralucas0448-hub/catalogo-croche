@@ -1,0 +1,24 @@
+/* Adicione ou substitua no seu style.css */
+.logo-area h1 { color: #d63384; font-size: 24px; }
+.status-badge { font-size: 13px; color: #198754; margin-top: 5px; display: flex; align-items: center; justify-content: center; gap: 5px; }
+.dot { height: 8px; width: 8px; background-color: #198754; border-radius: 50%; display: inline-block; }
+
+.search-box { margin: 20px 0; }
+.search-box input { width: 100%; padding: 12px; border-radius: 25px; border: 1px solid #ddd; outline: none; }
+
+.section-title { font-size: 18px; margin-bottom: 15px; color: #444; }
+
+.card-produto { background: white; border-radius: 15px; overflow: hidden; margin-bottom: 15px; display: flex; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+.img-container { width: 110px; height: 110px; flex-shrink: 0; }
+.img-container img { width: 100%; height: 100%; object-fit: cover; }
+
+.info { padding: 12px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.categoria-tag { font-size: 10px; text-transform: uppercase; color: #888; font-weight: 600; }
+.info h3 { font-size: 15px; color: #222; margin: 2px 0; }
+
+.footer-card { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+.btn-pedir { background: #d63384; color: white; border: none; padding: 5px 15px; border-radius: 15px; cursor: pointer; font-size: 13px; }
+
+.mobile-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: white; display: flex; justify-content: space-around; padding: 12px; border-top: 1px solid #eee; }
+.mobile-nav a { text-decoration: none; color: #888; font-size: 14px; }
+.mobile-nav a.active { color: #d63384; font-weight: 600; }

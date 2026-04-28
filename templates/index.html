@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Crochê | Peças Feitas à Mão</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo-area">
+                <h1>Ateliê Tales Crochê</h1>
+                <p>Paragominas - PA</p>
+            </div>
+            <div class="status-badge">
+                <span class="dot"></span> Aberto para Encomendas
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="search-box">
+            <input type="text" id="inputBusca" placeholder="O que você procura hoje?">
+        </div>
+
+        <h2 class="section-title">Nossas Peças</h2>
+        
+        <div id="lista-produtos" class="grid-produtos">
+            <p class="loading">Carregando catálogo...</p>
+        </div>
+    </main>
+
+    <nav class="mobile-nav">
+        <a href="/" class="active">Vitrine</a>
+        <a href="/admin">Gestão</a>
+    </nav>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
